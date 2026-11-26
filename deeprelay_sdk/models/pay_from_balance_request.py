@@ -18,8 +18,8 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
-from typing import Any, ClassVar, Dict, List
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
+from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -29,7 +29,8 @@ class PayFromBalanceRequest(BaseModel):
     PayFromBalanceRequest
     """ # noqa: E501
     plan_key: StrictStr = Field(description="The plan to pay for (`base` or `plus`). With an active subscription it must be bigger than the current plan.")
-    __properties: ClassVar[List[str]] = ["plan_key"]
+    one_plan_confirmed: Optional[StrictBool] = Field(default=None, description="The buyer's confirmation that this is their only deeprelay plan (one plan per person, https://deeprelay.ai/terms#plans). Required as `true` when the call starts a new plan, else 400 `one_plan_confirmation_required`; ignored for an upgrade or an unpaid renewal.")
+    __properties: ClassVar[List[str]] = ["plan_key", "one_plan_confirmed"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -82,7 +83,8 @@ class PayFromBalanceRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "plan_key": obj.get("plan_key")
+            "plan_key": obj.get("plan_key"),
+            "one_plan_confirmed": obj.get("one_plan_confirmed")
         })
         return _obj
 

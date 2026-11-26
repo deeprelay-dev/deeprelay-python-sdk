@@ -121,6 +121,8 @@ This endpoint does NOT subscribe anyone. Checkout is a hosted page that needs a 
 
 One subscription per organization: a second checkout while an entitling subscription exists is a 409. To move an existing subscription to a bigger plan use `/billing/subscription/upgrade`.
 
+One plan per person (https://deeprelay.ai/terms#plans): a checkout that starts a NEW plan must send `"one_plan_confirmed": true`, the buyer's confirmation that this is their only deeprelay plan, else 400 `one_plan_confirmation_required` before anything is charged. A currency switch and the renewal of a plan billed through the previous payment account do not need it.
+
 `method` picks how the plan is paid: `card` (dollars, card or Link; the default) or `upi` (rupees, UPI AutoPay, India). On an organization that already subscribes, an explicit `method` in the other currency is a switch, not a second subscription: the link saves the new card or UPI AutoPay mandate (nothing is charged), and once that completes the same plan is moved to the new currency, first charged on the current renewal date (that month is already paid). The answer then carries `switch_to` and `first_charge_at`. A switch is refused (409) within two days of renewal, while the plan is set to cancel, while an upgrade waits on its UPI payment, and in the currency the plan already uses. While new payments are paused on the organization after several declined cards, a new checkout (a switch included) is refused with 429 `checkout_paused` and a Retry-After; renewing a plan billed through the previous payment account is never refused.
 
 
@@ -193,6 +195,7 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
+**400** | &#x60;one_plan_confirmation_required&#x60; — a new plan was requested without &#x60;\&quot;one_plan_confirmed\&quot;: true&#x60;; &#x60;unknown_plan&#x60; — an unknown &#x60;plan_key&#x60;, or a plan this deployment does not offer |  -  |
 **403** | Not an organization admin |  -  |
 **409** | The organization already has an active subscription |  -  |
 **503** | Subscription billing is not configured on this deployment |  -  |
@@ -866,6 +869,8 @@ Only deposited cash can pay: card and UPI deposits once they are 24 hours old, a
 
 With no active subscription the call starts `plan_key` and the new plan renews from balance by default (see `renew-from-balance`). With one, `plan_key` must be a bigger plan and the call is an upgrade on the same terms as `/billing/subscription/upgrade`: the full new price now and a new billing period from now.
 
+One plan per person (https://deeprelay.ai/terms#plans): a call that starts a NEW plan must send `"one_plan_confirmed": true`, else 400 `one_plan_confirmation_required` before the balance is touched. An upgrade, or paying a plan's unpaid renewal, does not need it.
+
 
 ### Example
 
@@ -936,7 +941,7 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK — the subscription after the payment |  -  |
-**400** | Unknown plan_key, or a plan this deployment does not offer |  -  |
+**400** | &#x60;one_plan_confirmation_required&#x60; — a new plan was requested without &#x60;\&quot;one_plan_confirmed\&quot;: true&#x60;; &#x60;unknown_plan&#x60; — an unknown &#x60;plan_key&#x60;, or a plan this deployment does not offer |  -  |
 **402** | &#x60;insufficient_balance&#x60; — deposited cash does not cover the plan price; the detail says how much of the balance is free credit or a deposit still inside its 24-hour wait. Nothing was charged. |  -  |
 **403** | Not an organization admin, or the account is paused (&#x60;account_frozen&#x60;) |  -  |
 **409** | &#x60;not_an_upgrade&#x60; — the target is the current plan or a smaller one; &#x60;not_usd_plan&#x60; — the plan is billed in rupees through UPI; &#x60;subscription_cancelling&#x60; — resume the subscription first; &#x60;renew_with_card&#x60; — the plan was billed through a previous payment account; &#x60;switch_in_progress&#x60;; &#x60;price_changed&#x60;; &#x60;renewal_due&#x60; — the plan&#39;s last renewal is unpaid (pay it for the same plan first); &#x60;payment_in_progress&#x60; — another plan payment is settling, or a plan is already active; &#x60;payment_unresolved&#x60; — an earlier plan payment from balance never finished and support must resolve it (the balance was not charged again) |  -  |

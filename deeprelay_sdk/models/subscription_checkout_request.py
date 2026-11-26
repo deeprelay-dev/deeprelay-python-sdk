@@ -18,7 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -32,7 +32,8 @@ class SubscriptionCheckoutRequest(BaseModel):
     cancel_url: Optional[StrictStr] = Field(default=None, description="Where the provider returns if checkout is abandoned. Defaults to the deployment's configured URL. Must be on the deployment's dashboard origin, else 422 `validation_failed`.")
     plan_key: Optional[StrictStr] = Field(default=None, description="The plan to buy — `flat` (Base, the default) or `plus`. Pins the plan the client displayed: an unknown or un-offered key is a 400 rather than a silent purchase of a different tier.")
     method: Optional[StrictStr] = Field(default=None, description="`card` (dollars, card or Link; the default), `upi` (rupees, UPI AutoPay) or `deposit` (a deposit for exactly the plan's price, paid with a method that cannot be disputed: Alipay, WeChat Pay, stablecoins, Bancontact, EPS or Pay by Bank. When it lands, the plan is paid from deposited balance and renews from balance). On a subscribed organization, the other currency's method switches the existing plan's billing; `deposit` is for starting a plan.")
-    __properties: ClassVar[List[str]] = ["success_url", "cancel_url", "plan_key", "method"]
+    one_plan_confirmed: Optional[StrictBool] = Field(default=None, description="The buyer's confirmation that this is their only deeprelay plan (one plan per person, https://deeprelay.ai/terms#plans). Required as `true` when the checkout starts a new plan, else 400 `one_plan_confirmation_required`; ignored for a currency switch or the renewal of a plan billed through the previous payment account.")
+    __properties: ClassVar[List[str]] = ["success_url", "cancel_url", "plan_key", "method", "one_plan_confirmed"]
 
     @field_validator('method')
     def method_validate_enum(cls, value):
@@ -98,7 +99,8 @@ class SubscriptionCheckoutRequest(BaseModel):
             "success_url": obj.get("success_url"),
             "cancel_url": obj.get("cancel_url"),
             "plan_key": obj.get("plan_key"),
-            "method": obj.get("method")
+            "method": obj.get("method"),
+            "one_plan_confirmed": obj.get("one_plan_confirmed")
         })
         return _obj
 
