@@ -21,6 +21,7 @@ import json
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
 from deeprelay_sdk.models.subscription_balance_payment import SubscriptionBalancePayment
 from deeprelay_sdk.models.subscription_plan import SubscriptionPlan
 from deeprelay_sdk.models.subscription_quota import SubscriptionQuota
@@ -45,7 +46,8 @@ class Subscription(BaseModel):
     plans: List[SubscriptionTier] = Field(description="Every plan this deployment offers, smallest first (Base, then Plus when it is configured), each with its price and quota. The keys are the accepted `plan_key` values for checkout and upgrade. Empty when nothing can be bought here.")
     renew_from_balance: StrictBool = Field(description="Whether each renewal is paid from deposited balance when it covers the full price (see `/billing/subscription/renew-from-balance`).")
     balance_payment: Optional[SubscriptionBalancePayment] = None
-    __properties: ClassVar[List[str]] = ["subscribed", "status", "cancel_at_period_end", "current_period_start", "current_period_end", "plan", "quota", "usage", "plans", "renew_from_balance", "balance_payment"]
+    first_month_percent_off: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = Field(default=None, description="A time-boxed discount on the first month of a NEW plan, in percent (for example 50). Present only while the offer is live and the organization would start a new plan (never subscribed, or not entitled and not owing a failed renewal); omitted otherwise. Upgrades and renewals are billed at the full price, and a UPI plan does not get it.", json_schema_extra={"examples": [50]})
+    __properties: ClassVar[List[str]] = ["subscribed", "status", "cancel_at_period_end", "current_period_start", "current_period_end", "plan", "quota", "usage", "plans", "renew_from_balance", "balance_payment", "first_month_percent_off"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -127,7 +129,8 @@ class Subscription(BaseModel):
             "usage": SubscriptionUsage.from_dict(obj["usage"]) if obj.get("usage") is not None else None,
             "plans": [SubscriptionTier.from_dict(_item) for _item in obj["plans"]] if obj.get("plans") is not None else None,
             "renew_from_balance": obj.get("renew_from_balance"),
-            "balance_payment": SubscriptionBalancePayment.from_dict(obj["balance_payment"]) if obj.get("balance_payment") is not None else None
+            "balance_payment": SubscriptionBalancePayment.from_dict(obj["balance_payment"]) if obj.get("balance_payment") is not None else None,
+            "first_month_percent_off": obj.get("first_month_percent_off")
         })
         return _obj
 

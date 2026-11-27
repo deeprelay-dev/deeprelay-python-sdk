@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 **plans** | [**List[SubscriptionTier]**](SubscriptionTier.md) | Every plan this deployment offers, smallest first (Base, then Plus when it is configured), each with its price and quota. The keys are the accepted &#x60;plan_key&#x60; values for checkout and upgrade. Empty when nothing can be bought here. | 
 **renew_from_balance** | **bool** | Whether each renewal is paid from deposited balance when it covers the full price (see &#x60;/billing/subscription/renew-from-balance&#x60;). | 
 **balance_payment** | [**SubscriptionBalancePayment**](SubscriptionBalancePayment.md) |  | [optional] 
+**first_month_percent_off** | **int** | A time-boxed discount on the first month of a NEW plan, in percent (for example 50). Present only while the offer is live and the organization would start a new plan (never subscribed, or not entitled and not owing a failed renewal); omitted otherwise. Upgrades and renewals are billed at the full price, and a UPI plan does not get it. | [optional] 
 
 ## Example
 
