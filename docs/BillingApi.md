@@ -195,7 +195,7 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK |  -  |
-**400** | &#x60;one_plan_confirmation_required&#x60; — a new plan was requested without &#x60;\&quot;one_plan_confirmed\&quot;: true&#x60;; &#x60;unknown_plan&#x60; — an unknown &#x60;plan_key&#x60;, or a plan this deployment does not offer |  -  |
+**400** | &#x60;one_plan_confirmation_required&#x60; — a new plan was requested without &#x60;\&quot;one_plan_confirmed\&quot;: true&#x60;; &#x60;email_not_permanent&#x60; — a new plan for a payer whose email is disposable (deposits and pay-as-you-go are unaffected); &#x60;unknown_plan&#x60; — an unknown &#x60;plan_key&#x60;, or a plan this deployment does not offer |  -  |
 **403** | Not an organization admin |  -  |
 **409** | The organization already has an active subscription |  -  |
 **503** | Subscription billing is not configured on this deployment |  -  |
@@ -941,7 +941,7 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OK — the subscription after the payment |  -  |
-**400** | &#x60;one_plan_confirmation_required&#x60; — a new plan was requested without &#x60;\&quot;one_plan_confirmed\&quot;: true&#x60;; &#x60;unknown_plan&#x60; — an unknown &#x60;plan_key&#x60;, or a plan this deployment does not offer |  -  |
+**400** | &#x60;one_plan_confirmation_required&#x60; — a new plan was requested without &#x60;\&quot;one_plan_confirmed\&quot;: true&#x60;; &#x60;email_not_permanent&#x60; — a new plan for a payer whose email is disposable (deposits and pay-as-you-go are unaffected); &#x60;unknown_plan&#x60; — an unknown &#x60;plan_key&#x60;, or a plan this deployment does not offer |  -  |
 **402** | &#x60;insufficient_balance&#x60; — deposited cash does not cover the plan price; the detail says how much of the balance is free credit or a deposit still inside its 24-hour wait. Nothing was charged. |  -  |
 **403** | Not an organization admin, or the account is paused (&#x60;account_frozen&#x60;) |  -  |
 **409** | &#x60;not_an_upgrade&#x60; — the target is the current plan or a smaller one; &#x60;not_usd_plan&#x60; — the plan is billed in rupees through UPI; &#x60;subscription_cancelling&#x60; — resume the subscription first; &#x60;renew_with_card&#x60; — the plan was billed through a previous payment account; &#x60;switch_in_progress&#x60;; &#x60;price_changed&#x60;; &#x60;renewal_due&#x60; — the plan&#39;s last renewal is unpaid (pay it for the same plan first); &#x60;payment_in_progress&#x60; — another plan payment is settling, or a plan is already active; &#x60;payment_unresolved&#x60; — an earlier plan payment from balance never finished and support must resolve it (the balance was not charged again) |  -  |

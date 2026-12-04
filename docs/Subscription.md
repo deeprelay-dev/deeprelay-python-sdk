@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **renew_from_balance** | **bool** | Whether each renewal is paid from deposited balance when it covers the full price (see &#x60;/billing/subscription/renew-from-balance&#x60;). | 
 **balance_payment** | [**SubscriptionBalancePayment**](SubscriptionBalancePayment.md) |  | [optional] 
 **first_month_percent_off** | **int** | A time-boxed discount on the first month of a NEW plan, in percent (for example 50). Present only while the offer is live and the organization would start a new plan (never subscribed, or not entitled and not owing a failed renewal); omitted otherwise. Upgrades and renewals are billed at the full price, and a UPI plan does not get it. | [optional] 
+**under_review** | **bool** | true while the plan is paused for review; pay-as-you-go keeps working; allowance is credited for the time under review. Plan-covered requests are billed as pay-as-you-go meanwhile, and one the wallet cannot pay fails with 403 &#x60;plan_under_review&#x60;. Always false for an organization that is not entitled. | [optional] 
 
 ## Example
 
