@@ -48,9 +48,10 @@ class Subscription(BaseModel):
     renew_from_balance: StrictBool = Field(description="Whether each renewal is paid from deposited balance when it covers the full price (see `/billing/subscription/renew-from-balance`).")
     balance_payment: Optional[SubscriptionBalancePayment] = None
     first_month_percent_off: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = Field(default=None, description="A time-boxed discount on the first month of a NEW plan, in percent (for example 50). Present only while the offer is live and the organization would start a new plan (never subscribed, or not entitled and not owing a failed renewal); omitted otherwise. Upgrades and renewals are billed at the full price, and a UPI plan does not get it.", json_schema_extra={"examples": [50]})
+    first_month_prices: Optional[Dict[str, Annotated[int, Field(strict=True, ge=0)]]] = Field(default=None, description="While a first-month offer is live and applies to this organization: the first month's price in US cents per plan key. A plan that is not discounted is absent. This is the amount the checkout charges, on every payment method including a deposit checkout (`method: deposit`) and paying from balance. A plan whose discount would bring the first month below the $0.50 minimum charge is sold at its regular price and is absent. Omitted whenever `first_month_percent_off` is, and when no plan is discounted.", json_schema_extra={"examples": [{"plus": 249}]})
     under_review: Optional[StrictBool] = Field(default=None, description="true while the plan is paused for review; pay-as-you-go keeps working; allowance is credited for the time under review. Plan-covered requests are billed as pay-as-you-go meanwhile, and one the wallet cannot pay fails with 403 `plan_under_review`. Always false for an organization that is not entitled.")
     last_refusal: Optional[SubscriptionRefusal] = None
-    __properties: ClassVar[List[str]] = ["subscribed", "status", "cancel_at_period_end", "current_period_start", "current_period_end", "plan", "quota", "usage", "plans", "renew_from_balance", "balance_payment", "first_month_percent_off", "under_review", "last_refusal"]
+    __properties: ClassVar[List[str]] = ["subscribed", "status", "cancel_at_period_end", "current_period_start", "current_period_end", "plan", "quota", "usage", "plans", "renew_from_balance", "balance_payment", "first_month_percent_off", "first_month_prices", "under_review", "last_refusal"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -137,6 +138,7 @@ class Subscription(BaseModel):
             "renew_from_balance": obj.get("renew_from_balance"),
             "balance_payment": SubscriptionBalancePayment.from_dict(obj["balance_payment"]) if obj.get("balance_payment") is not None else None,
             "first_month_percent_off": obj.get("first_month_percent_off"),
+            "first_month_prices": obj.get("first_month_prices"),
             "under_review": obj.get("under_review"),
             "last_refusal": SubscriptionRefusal.from_dict(obj["last_refusal"]) if obj.get("last_refusal") is not None else None
         })
