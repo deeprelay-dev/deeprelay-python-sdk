@@ -15,7 +15,7 @@
 """  # noqa: E501
 
 
-__version__ = "0.4.20"
+__version__ = "0.4.21"
 
 # Define package exports
 __all__ = [
@@ -83,6 +83,8 @@ __all__ = [
     "EmbeddingsResponse",
     "EmbeddingsUsage",
     "GetHealth200Response",
+    "ImageInputReference",
+    "ImagesEditsRequest",
     "ImagesGenerationsRequest",
     "ImagesResponse",
     "ImagesResponseDataInner",
@@ -96,11 +98,14 @@ __all__ = [
     "ModelMetrics",
     "ModelParametersInner",
     "ModelPricing",
+    "ModelPricingImageSizesInner",
+    "ModelPricingVideoResolutionsInner",
     "ModelRate",
     "OpenAIErrorEnvelope",
     "OpenAIErrorEnvelopeError",
     "PayFromBalanceRequest",
     "PeakWindow",
+    "PendingDeposit",
     "Problem",
     "RefereeStatus",
     "Referral",
@@ -124,6 +129,7 @@ __all__ = [
     "SubscriptionPortalSession",
     "SubscriptionPrice",
     "SubscriptionQuota",
+    "SubscriptionRefusal",
     "SubscriptionTier",
     "SubscriptionUpgradeRequest",
     "SubscriptionUsage",
@@ -216,6 +222,8 @@ from deeprelay_sdk.models.embeddings_request_input import EmbeddingsRequestInput
 from deeprelay_sdk.models.embeddings_response import EmbeddingsResponse as EmbeddingsResponse
 from deeprelay_sdk.models.embeddings_usage import EmbeddingsUsage as EmbeddingsUsage
 from deeprelay_sdk.models.get_health200_response import GetHealth200Response as GetHealth200Response
+from deeprelay_sdk.models.image_input_reference import ImageInputReference as ImageInputReference
+from deeprelay_sdk.models.images_edits_request import ImagesEditsRequest as ImagesEditsRequest
 from deeprelay_sdk.models.images_generations_request import ImagesGenerationsRequest as ImagesGenerationsRequest
 from deeprelay_sdk.models.images_response import ImagesResponse as ImagesResponse
 from deeprelay_sdk.models.images_response_data_inner import ImagesResponseDataInner as ImagesResponseDataInner
@@ -229,11 +237,14 @@ from deeprelay_sdk.models.model_list import ModelList as ModelList
 from deeprelay_sdk.models.model_metrics import ModelMetrics as ModelMetrics
 from deeprelay_sdk.models.model_parameters_inner import ModelParametersInner as ModelParametersInner
 from deeprelay_sdk.models.model_pricing import ModelPricing as ModelPricing
+from deeprelay_sdk.models.model_pricing_image_sizes_inner import ModelPricingImageSizesInner as ModelPricingImageSizesInner
+from deeprelay_sdk.models.model_pricing_video_resolutions_inner import ModelPricingVideoResolutionsInner as ModelPricingVideoResolutionsInner
 from deeprelay_sdk.models.model_rate import ModelRate as ModelRate
 from deeprelay_sdk.models.open_ai_error_envelope import OpenAIErrorEnvelope as OpenAIErrorEnvelope
 from deeprelay_sdk.models.open_ai_error_envelope_error import OpenAIErrorEnvelopeError as OpenAIErrorEnvelopeError
 from deeprelay_sdk.models.pay_from_balance_request import PayFromBalanceRequest as PayFromBalanceRequest
 from deeprelay_sdk.models.peak_window import PeakWindow as PeakWindow
+from deeprelay_sdk.models.pending_deposit import PendingDeposit as PendingDeposit
 from deeprelay_sdk.models.problem import Problem as Problem
 from deeprelay_sdk.models.referee_status import RefereeStatus as RefereeStatus
 from deeprelay_sdk.models.referral import Referral as Referral
@@ -257,6 +268,7 @@ from deeprelay_sdk.models.subscription_portal_request import SubscriptionPortalR
 from deeprelay_sdk.models.subscription_portal_session import SubscriptionPortalSession as SubscriptionPortalSession
 from deeprelay_sdk.models.subscription_price import SubscriptionPrice as SubscriptionPrice
 from deeprelay_sdk.models.subscription_quota import SubscriptionQuota as SubscriptionQuota
+from deeprelay_sdk.models.subscription_refusal import SubscriptionRefusal as SubscriptionRefusal
 from deeprelay_sdk.models.subscription_tier import SubscriptionTier as SubscriptionTier
 from deeprelay_sdk.models.subscription_upgrade_request import SubscriptionUpgradeRequest as SubscriptionUpgradeRequest
 from deeprelay_sdk.models.subscription_usage import SubscriptionUsage as SubscriptionUsage

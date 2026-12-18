@@ -23,6 +23,7 @@ from deeprelay_sdk.models.chat_completion_request import ChatCompletionRequest
 from deeprelay_sdk.models.chat_completion_response import ChatCompletionResponse
 from deeprelay_sdk.models.embeddings_request import EmbeddingsRequest
 from deeprelay_sdk.models.embeddings_response import EmbeddingsResponse
+from deeprelay_sdk.models.images_edits_request import ImagesEditsRequest
 from deeprelay_sdk.models.images_generations_request import ImagesGenerationsRequest
 from deeprelay_sdk.models.images_response import ImagesResponse
 from deeprelay_sdk.models.inference_preflight import InferencePreflight
@@ -1318,6 +1319,341 @@ class InferenceApi:
 
 
     @validate_call
+    def create_image_edit(
+        self,
+        images_edits_request: ImagesEditsRequest,
+        idempotency_key: Optional[StrictStr] = None,
+        x_client_request_id: Annotated[Optional[Annotated[str, Field(strict=True, max_length=128)]], Field(description="Your own correlation id for this call, up to 128 characters. It is stored on the request-log row as `client_request_id` and can be filtered on with `GET /requests?client_request_id=`. When it is absent, an inbound `X-Request-Id` is kept in its place; the response's own `X-Request-Id` is always minted by deeprelay. Surrounding whitespace and control characters are removed; a longer value is dropped, never truncated. It is never used as a lookup key, so it does not need to be unique.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ImagesResponse:
+        """Edit images (OpenAI-compatible)
+
+        Synchronous image editing: generate images from a prompt and one or more source images. Send JSON with `images` (`[{\"image_url\": \"...\"}]`) or `image` (one reference or an array), each an https URL or a base64 data URI (JPEG, PNG or WebP, at most 10 MiB each, 30 MiB together), or multipart/form-data with one or more `image` file parts (the shape the OpenAI SDKs send). Only models listing `image` in `supported_parameters` take edits; a model's source-image cap and any per-source-image price are on its `/v1/models` entry. `mask` is not supported. Billing is per output image plus, where the model prices source images, `per_input_image_microcents` for each source after `free_input_images`, per output image. Returns base64-encoded images only. The request body is capped at 42 MiB (413 `request_too_large`). Pass an `Idempotency-Key` header to make a retried request replay the original response without a second charge.
+
+        :param images_edits_request: (required)
+        :type images_edits_request: ImagesEditsRequest
+        :param idempotency_key:
+        :type idempotency_key: str
+        :param x_client_request_id: Your own correlation id for this call, up to 128 characters. It is stored on the request-log row as `client_request_id` and can be filtered on with `GET /requests?client_request_id=`. When it is absent, an inbound `X-Request-Id` is kept in its place; the response's own `X-Request-Id` is always minted by deeprelay. Surrounding whitespace and control characters are removed; a longer value is dropped, never truncated. It is never used as a lookup key, so it does not need to be unique.
+        :type x_client_request_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._create_image_edit_serialize(
+            images_edits_request=images_edits_request,
+            idempotency_key=idempotency_key,
+            x_client_request_id=x_client_request_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ImagesResponse",
+            '400': "OpenAIErrorEnvelope",
+            '401': "OpenAIErrorEnvelope",
+            '402': "OpenAIErrorEnvelope",
+            '403': "OpenAIErrorEnvelope",
+            '404': "OpenAIErrorEnvelope",
+            '413': "OpenAIErrorEnvelope",
+            '429': "OpenAIErrorEnvelope",
+            '500': "OpenAIErrorEnvelope",
+            '503': "OpenAIErrorEnvelope",
+            '504': "OpenAIErrorEnvelope",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def create_image_edit_with_http_info(
+        self,
+        images_edits_request: ImagesEditsRequest,
+        idempotency_key: Optional[StrictStr] = None,
+        x_client_request_id: Annotated[Optional[Annotated[str, Field(strict=True, max_length=128)]], Field(description="Your own correlation id for this call, up to 128 characters. It is stored on the request-log row as `client_request_id` and can be filtered on with `GET /requests?client_request_id=`. When it is absent, an inbound `X-Request-Id` is kept in its place; the response's own `X-Request-Id` is always minted by deeprelay. Surrounding whitespace and control characters are removed; a longer value is dropped, never truncated. It is never used as a lookup key, so it does not need to be unique.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[ImagesResponse]:
+        """Edit images (OpenAI-compatible)
+
+        Synchronous image editing: generate images from a prompt and one or more source images. Send JSON with `images` (`[{\"image_url\": \"...\"}]`) or `image` (one reference or an array), each an https URL or a base64 data URI (JPEG, PNG or WebP, at most 10 MiB each, 30 MiB together), or multipart/form-data with one or more `image` file parts (the shape the OpenAI SDKs send). Only models listing `image` in `supported_parameters` take edits; a model's source-image cap and any per-source-image price are on its `/v1/models` entry. `mask` is not supported. Billing is per output image plus, where the model prices source images, `per_input_image_microcents` for each source after `free_input_images`, per output image. Returns base64-encoded images only. The request body is capped at 42 MiB (413 `request_too_large`). Pass an `Idempotency-Key` header to make a retried request replay the original response without a second charge.
+
+        :param images_edits_request: (required)
+        :type images_edits_request: ImagesEditsRequest
+        :param idempotency_key:
+        :type idempotency_key: str
+        :param x_client_request_id: Your own correlation id for this call, up to 128 characters. It is stored on the request-log row as `client_request_id` and can be filtered on with `GET /requests?client_request_id=`. When it is absent, an inbound `X-Request-Id` is kept in its place; the response's own `X-Request-Id` is always minted by deeprelay. Surrounding whitespace and control characters are removed; a longer value is dropped, never truncated. It is never used as a lookup key, so it does not need to be unique.
+        :type x_client_request_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._create_image_edit_serialize(
+            images_edits_request=images_edits_request,
+            idempotency_key=idempotency_key,
+            x_client_request_id=x_client_request_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ImagesResponse",
+            '400': "OpenAIErrorEnvelope",
+            '401': "OpenAIErrorEnvelope",
+            '402': "OpenAIErrorEnvelope",
+            '403': "OpenAIErrorEnvelope",
+            '404': "OpenAIErrorEnvelope",
+            '413': "OpenAIErrorEnvelope",
+            '429': "OpenAIErrorEnvelope",
+            '500': "OpenAIErrorEnvelope",
+            '503': "OpenAIErrorEnvelope",
+            '504': "OpenAIErrorEnvelope",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def create_image_edit_without_preload_content(
+        self,
+        images_edits_request: ImagesEditsRequest,
+        idempotency_key: Optional[StrictStr] = None,
+        x_client_request_id: Annotated[Optional[Annotated[str, Field(strict=True, max_length=128)]], Field(description="Your own correlation id for this call, up to 128 characters. It is stored on the request-log row as `client_request_id` and can be filtered on with `GET /requests?client_request_id=`. When it is absent, an inbound `X-Request-Id` is kept in its place; the response's own `X-Request-Id` is always minted by deeprelay. Surrounding whitespace and control characters are removed; a longer value is dropped, never truncated. It is never used as a lookup key, so it does not need to be unique.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Edit images (OpenAI-compatible)
+
+        Synchronous image editing: generate images from a prompt and one or more source images. Send JSON with `images` (`[{\"image_url\": \"...\"}]`) or `image` (one reference or an array), each an https URL or a base64 data URI (JPEG, PNG or WebP, at most 10 MiB each, 30 MiB together), or multipart/form-data with one or more `image` file parts (the shape the OpenAI SDKs send). Only models listing `image` in `supported_parameters` take edits; a model's source-image cap and any per-source-image price are on its `/v1/models` entry. `mask` is not supported. Billing is per output image plus, where the model prices source images, `per_input_image_microcents` for each source after `free_input_images`, per output image. Returns base64-encoded images only. The request body is capped at 42 MiB (413 `request_too_large`). Pass an `Idempotency-Key` header to make a retried request replay the original response without a second charge.
+
+        :param images_edits_request: (required)
+        :type images_edits_request: ImagesEditsRequest
+        :param idempotency_key:
+        :type idempotency_key: str
+        :param x_client_request_id: Your own correlation id for this call, up to 128 characters. It is stored on the request-log row as `client_request_id` and can be filtered on with `GET /requests?client_request_id=`. When it is absent, an inbound `X-Request-Id` is kept in its place; the response's own `X-Request-Id` is always minted by deeprelay. Surrounding whitespace and control characters are removed; a longer value is dropped, never truncated. It is never used as a lookup key, so it does not need to be unique.
+        :type x_client_request_id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._create_image_edit_serialize(
+            images_edits_request=images_edits_request,
+            idempotency_key=idempotency_key,
+            x_client_request_id=x_client_request_id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ImagesResponse",
+            '400': "OpenAIErrorEnvelope",
+            '401': "OpenAIErrorEnvelope",
+            '402': "OpenAIErrorEnvelope",
+            '403': "OpenAIErrorEnvelope",
+            '404': "OpenAIErrorEnvelope",
+            '413': "OpenAIErrorEnvelope",
+            '429': "OpenAIErrorEnvelope",
+            '500': "OpenAIErrorEnvelope",
+            '503': "OpenAIErrorEnvelope",
+            '504': "OpenAIErrorEnvelope",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _create_image_edit_serialize(
+        self,
+        images_edits_request,
+        idempotency_key,
+        x_client_request_id,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
+        if x_client_request_id is not None:
+            _header_params['X-Client-Request-Id'] = x_client_request_id
+        # process the form parameters
+        # process the body parameter
+        if images_edits_request is not None:
+            _body_params = images_edits_request
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json', 
+                        'multipart/form-data'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'bearerAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/images/edits',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
     def create_video(
         self,
         video_create_request: VideoCreateRequest,
@@ -1338,7 +1674,7 @@ class InferenceApi:
     ) -> VideoJob:
         """Create a video generation job (async)
 
-        Submit an asynchronous text-to-video generation job. Returns a job object with status `queued`; poll GET /videos/{id} until `completed`, then stream the result from GET /videos/{id}/content. Pass an `Idempotency-Key` header to make a retried request replay the original response without a second charge.
+        Submit an asynchronous text-to-video or image-to-video generation job. Returns a job object with status `queued`; poll GET /videos/{id} until `completed`, then stream the result from GET /videos/{id}/content. For image-to-video, pass `input_reference` (the first frame) and optionally `last_frame`, each an https URL or a base64 data URI (JPEG, PNG or WebP, at most 10 MiB), in a JSON body, or as file parts in a multipart/form-data body. Only models listing `input_reference` (and `last_frame`) in `supported_parameters` take them; any other model answers 400 before a job is created. The request body is capped at 42 MiB (413 `request_too_large`). Pass an `Idempotency-Key` header to make a retried request replay the original response without a second charge.
 
         :param video_create_request: (required)
         :type video_create_request: VideoCreateRequest
@@ -1385,6 +1721,7 @@ class InferenceApi:
             '402': "OpenAIErrorEnvelope",
             '403': "OpenAIErrorEnvelope",
             '404': "OpenAIErrorEnvelope",
+            '413': "OpenAIErrorEnvelope",
             '429': "OpenAIErrorEnvelope",
             '500': "OpenAIErrorEnvelope",
         }
@@ -1420,7 +1757,7 @@ class InferenceApi:
     ) -> ApiResponse[VideoJob]:
         """Create a video generation job (async)
 
-        Submit an asynchronous text-to-video generation job. Returns a job object with status `queued`; poll GET /videos/{id} until `completed`, then stream the result from GET /videos/{id}/content. Pass an `Idempotency-Key` header to make a retried request replay the original response without a second charge.
+        Submit an asynchronous text-to-video or image-to-video generation job. Returns a job object with status `queued`; poll GET /videos/{id} until `completed`, then stream the result from GET /videos/{id}/content. For image-to-video, pass `input_reference` (the first frame) and optionally `last_frame`, each an https URL or a base64 data URI (JPEG, PNG or WebP, at most 10 MiB), in a JSON body, or as file parts in a multipart/form-data body. Only models listing `input_reference` (and `last_frame`) in `supported_parameters` take them; any other model answers 400 before a job is created. The request body is capped at 42 MiB (413 `request_too_large`). Pass an `Idempotency-Key` header to make a retried request replay the original response without a second charge.
 
         :param video_create_request: (required)
         :type video_create_request: VideoCreateRequest
@@ -1467,6 +1804,7 @@ class InferenceApi:
             '402': "OpenAIErrorEnvelope",
             '403': "OpenAIErrorEnvelope",
             '404': "OpenAIErrorEnvelope",
+            '413': "OpenAIErrorEnvelope",
             '429': "OpenAIErrorEnvelope",
             '500': "OpenAIErrorEnvelope",
         }
@@ -1502,7 +1840,7 @@ class InferenceApi:
     ) -> RESTResponseType:
         """Create a video generation job (async)
 
-        Submit an asynchronous text-to-video generation job. Returns a job object with status `queued`; poll GET /videos/{id} until `completed`, then stream the result from GET /videos/{id}/content. Pass an `Idempotency-Key` header to make a retried request replay the original response without a second charge.
+        Submit an asynchronous text-to-video or image-to-video generation job. Returns a job object with status `queued`; poll GET /videos/{id} until `completed`, then stream the result from GET /videos/{id}/content. For image-to-video, pass `input_reference` (the first frame) and optionally `last_frame`, each an https URL or a base64 data URI (JPEG, PNG or WebP, at most 10 MiB), in a JSON body, or as file parts in a multipart/form-data body. Only models listing `input_reference` (and `last_frame`) in `supported_parameters` take them; any other model answers 400 before a job is created. The request body is capped at 42 MiB (413 `request_too_large`). Pass an `Idempotency-Key` header to make a retried request replay the original response without a second charge.
 
         :param video_create_request: (required)
         :type video_create_request: VideoCreateRequest
@@ -1549,6 +1887,7 @@ class InferenceApi:
             '402': "OpenAIErrorEnvelope",
             '403': "OpenAIErrorEnvelope",
             '404': "OpenAIErrorEnvelope",
+            '413': "OpenAIErrorEnvelope",
             '429': "OpenAIErrorEnvelope",
             '500': "OpenAIErrorEnvelope",
         }
@@ -1612,7 +1951,8 @@ class InferenceApi:
             _default_content_type = (
                 self.api_client.select_header_content_type(
                     [
-                        'application/json'
+                        'application/json', 
+                        'multipart/form-data'
                     ]
                 )
             )

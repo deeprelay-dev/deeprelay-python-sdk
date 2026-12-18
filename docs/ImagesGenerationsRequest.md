@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **model** | **str** | Customer-facing image model id (e.g. deeprelay/seedream-4.0) or alias. | 
 **prompt** | **str** | Text description of the image(s) to generate. | 
 **n** | **int** | Number of images to generate. Defaults to 1. | [optional] [default to 1]
-**size** | **str** | Output image dimensions as WxH (e.g. 1024x1024). | [optional] 
+**size** | **str** | Output image size. A model whose &#x60;size&#x60; parameter descriptor lists named sizes (for example &#x60;1.5K&#x60;, &#x60;2K&#x60;, &#x60;4K&#x60;) takes those keywords or WIDTHxHEIGHT; each is priced by its tier (&#x60;pricing.image_sizes&#x60; and per_image_microcents), and omitted means the descriptor default (2K). A size the model cannot price is a 400. Other models take WxH (e.g. 1024x1024). | [optional] 
 **response_format** | **str** | Only b64_json is supported. A value of \&quot;url\&quot; is rejected with invalid_request_error until S3-backed URL delivery lands. | [optional] [default to 'b64_json']
 
 ## Example

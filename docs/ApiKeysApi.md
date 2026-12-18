@@ -91,7 +91,7 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 **201** | Created. The response is sent with &#x60;Cache-Control: no-store&#x60;. |  -  |
 **400** | Error response (RFC 7807) |  -  |
-**403** | &#x60;keys_manage_required&#x60; (the calling key cannot manage keys), &#x60;scope_exceeds_caller&#x60; (the requested scopes exceed the calling key&#39;s own) or &#x60;forbidden&#x60; (only an org admin can mint a &#x60;full_access&#x60; key). |  -  |
+**403** | &#x60;keys_manage_required&#x60; (the calling key cannot manage keys), &#x60;scope_exceeds_caller&#x60; (the requested scopes exceed the calling key&#39;s own), &#x60;forbidden&#x60; (only an org admin can mint a &#x60;full_access&#x60; key), &#x60;key_limit_reached&#x60; (the organization already holds 50 active keys; revoke one first), &#x60;email_not_verified&#x60; (the minting user&#39;s email address is not verified yet) or &#x60;unfunded_key_limit_reached&#x60; (an organization that has never added credits or started a plan already holds its 5 active keys; revoke one or add credits). |  -  |
 **422** | Error response (RFC 7807) |  -  |
 **429** | Rate limit exceeded (RFC 7807). Retry-After header indicates seconds to wait. |  * Retry-After - Seconds the client should wait before retrying. <br>  |
 **0** | Error response (RFC 7807) |  -  |

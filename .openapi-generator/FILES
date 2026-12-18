@@ -62,6 +62,8 @@ deeprelay_sdk/models/embeddings_request_input.py
 deeprelay_sdk/models/embeddings_response.py
 deeprelay_sdk/models/embeddings_usage.py
 deeprelay_sdk/models/get_health200_response.py
+deeprelay_sdk/models/image_input_reference.py
+deeprelay_sdk/models/images_edits_request.py
 deeprelay_sdk/models/images_generations_request.py
 deeprelay_sdk/models/images_response.py
 deeprelay_sdk/models/images_response_data_inner.py
@@ -75,11 +77,14 @@ deeprelay_sdk/models/model_list.py
 deeprelay_sdk/models/model_metrics.py
 deeprelay_sdk/models/model_parameters_inner.py
 deeprelay_sdk/models/model_pricing.py
+deeprelay_sdk/models/model_pricing_image_sizes_inner.py
+deeprelay_sdk/models/model_pricing_video_resolutions_inner.py
 deeprelay_sdk/models/model_rate.py
 deeprelay_sdk/models/open_ai_error_envelope.py
 deeprelay_sdk/models/open_ai_error_envelope_error.py
 deeprelay_sdk/models/pay_from_balance_request.py
 deeprelay_sdk/models/peak_window.py
+deeprelay_sdk/models/pending_deposit.py
 deeprelay_sdk/models/problem.py
 deeprelay_sdk/models/referee_status.py
 deeprelay_sdk/models/referral.py
@@ -103,6 +108,7 @@ deeprelay_sdk/models/subscription_portal_request.py
 deeprelay_sdk/models/subscription_portal_session.py
 deeprelay_sdk/models/subscription_price.py
 deeprelay_sdk/models/subscription_quota.py
+deeprelay_sdk/models/subscription_refusal.py
 deeprelay_sdk/models/subscription_tier.py
 deeprelay_sdk/models/subscription_upgrade_request.py
 deeprelay_sdk/models/subscription_usage.py
@@ -176,6 +182,8 @@ docs/EmbeddingsRequestInput.md
 docs/EmbeddingsResponse.md
 docs/EmbeddingsUsage.md
 docs/GetHealth200Response.md
+docs/ImageInputReference.md
+docs/ImagesEditsRequest.md
 docs/ImagesGenerationsRequest.md
 docs/ImagesResponse.md
 docs/ImagesResponseDataInner.md
@@ -191,11 +199,14 @@ docs/ModelList.md
 docs/ModelMetrics.md
 docs/ModelParametersInner.md
 docs/ModelPricing.md
+docs/ModelPricingImageSizesInner.md
+docs/ModelPricingVideoResolutionsInner.md
 docs/ModelRate.md
 docs/OpenAIErrorEnvelope.md
 docs/OpenAIErrorEnvelopeError.md
 docs/PayFromBalanceRequest.md
 docs/PeakWindow.md
+docs/PendingDeposit.md
 docs/Problem.md
 docs/RefereeStatus.md
 docs/Referral.md
@@ -220,6 +231,7 @@ docs/SubscriptionPortalRequest.md
 docs/SubscriptionPortalSession.md
 docs/SubscriptionPrice.md
 docs/SubscriptionQuota.md
+docs/SubscriptionRefusal.md
 docs/SubscriptionTier.md
 docs/SubscriptionUpgradeRequest.md
 docs/SubscriptionUsage.md

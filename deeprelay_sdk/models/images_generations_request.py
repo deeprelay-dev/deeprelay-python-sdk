@@ -32,7 +32,7 @@ class ImagesGenerationsRequest(BaseModel):
     model: StrictStr = Field(description="Customer-facing image model id (e.g. deeprelay/seedream-4.0) or alias.")
     prompt: StrictStr = Field(description="Text description of the image(s) to generate.")
     n: Optional[Annotated[int, Field(strict=True, ge=1)]] = Field(default=1, description="Number of images to generate. Defaults to 1.")
-    size: Optional[StrictStr] = Field(default=None, description="Output image dimensions as WxH (e.g. 1024x1024).")
+    size: Optional[StrictStr] = Field(default=None, description="Output image size. A model whose `size` parameter descriptor lists named sizes (for example `1.5K`, `2K`, `4K`) takes those keywords or WIDTHxHEIGHT; each is priced by its tier (`pricing.image_sizes` and per_image_microcents), and omitted means the descriptor default (2K). A size the model cannot price is a 400. Other models take WxH (e.g. 1024x1024).")
     response_format: Optional[StrictStr] = Field(default='b64_json', description="Only b64_json is supported. A value of \"url\" is rejected with invalid_request_error until S3-backed URL delivery lands.")
     __properties: ClassVar[List[str]] = ["model", "prompt", "n", "size", "response_format"]
 

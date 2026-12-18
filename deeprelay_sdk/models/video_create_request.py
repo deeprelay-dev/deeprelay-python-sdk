@@ -33,7 +33,10 @@ class VideoCreateRequest(BaseModel):
     prompt: StrictStr = Field(description="Text description of the video to generate.")
     size: Optional[StrictStr] = Field(default=None, description="Output video dimensions as WxH (e.g. 1280x720).")
     seconds: Optional[Annotated[int, Field(strict=True, ge=1)]] = Field(default=None, description="Output video duration in seconds (the billable unit).")
-    __properties: ClassVar[List[str]] = ["model", "prompt", "size", "seconds"]
+    resolution: Optional[StrictStr] = Field(default=None, description="Output resolution, for models with a `resolution` parameter descriptor: one of its enum values (`480p`, `720p`, `1080p`, `4k`; matched case-insensitively). Omitted means the descriptor default (720p). Each resolution bills its own per-second rate (`pricing.video_resolutions`), locked on the job at create. A value outside the enum, or `resolution` on a model without the descriptor, is a 400.")
+    input_reference: Optional[StrictStr] = Field(default=None, description="Image-to-video: the first frame, as an https URL or a base64 data URI (data:image/jpeg|png|webp;base64,...), at most 10 MiB. The object form {\"image_url\": \"...\"} is also accepted. Only for models listing `input_reference` in `supported_parameters`. Never echoed back on the job object.")
+    last_frame: Optional[StrictStr] = Field(default=None, description="The frame the clip ends on, same forms as `input_reference`, which it requires. Only for models listing `last_frame`.")
+    __properties: ClassVar[List[str]] = ["model", "prompt", "size", "seconds", "resolution", "input_reference", "last_frame"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -89,7 +92,10 @@ class VideoCreateRequest(BaseModel):
             "model": obj.get("model"),
             "prompt": obj.get("prompt"),
             "size": obj.get("size"),
-            "seconds": obj.get("seconds")
+            "seconds": obj.get("seconds"),
+            "resolution": obj.get("resolution"),
+            "input_reference": obj.get("input_reference"),
+            "last_frame": obj.get("last_frame")
         })
         return _obj
 

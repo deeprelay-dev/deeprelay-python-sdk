@@ -21,6 +21,8 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from deeprelay_sdk.models.model_batch_pricing import ModelBatchPricing
+from deeprelay_sdk.models.model_pricing_image_sizes_inner import ModelPricingImageSizesInner
+from deeprelay_sdk.models.model_pricing_video_resolutions_inner import ModelPricingVideoResolutionsInner
 from deeprelay_sdk.models.model_rate import ModelRate
 from deeprelay_sdk.models.peak_window import PeakWindow
 from typing import Optional, Set
@@ -42,13 +44,17 @@ class ModelPricing(BaseModel):
     per_video_microcents: Optional[StrictInt] = Field(default=None, description="Representative per-clip price in micro-cents (1e-6 cent) for video models — a \"from\" price taken from the provider's published example rate.")
     per_video_second_cents: Optional[StrictInt] = None
     per_video_second_microcents: Optional[StrictInt] = Field(default=None, description="Exact per-second-of-output-video rate in micro-cents (1e-6 cent). Prefer this for video models.")
+    per_input_image_microcents: Optional[StrictInt] = Field(default=None, description="Image models with edits: price per source image of an edit (POST /images/edits) in micro-cents (1e-6 cent), charged per output image for each source after `free_input_images`. Omitted when source images are not billed.")
+    free_input_images: Optional[StrictInt] = Field(default=None, description="Source images per output image that are not charged `per_input_image_microcents`.")
+    video_resolutions: Optional[List[ModelPricingVideoResolutionsInner]] = Field(default=None, description="Video models priced per output resolution: the per-second rate of every resolution `POST /videos` takes, low to high. `per_video_second_microcents` is the default resolution's rate.")
+    image_sizes: Optional[List[ModelPricingImageSizesInner]] = Field(default=None, description="Image models priced by output size: each named size, the exact dimensions it renders at, and its per-image price, low to high. `per_image_microcents` is the default size's price; any other WIDTHxHEIGHT is priced by the tier its pixel count falls in.")
     per_search_microcents: Optional[StrictInt] = Field(default=None, description="Pay-as-you-go price of one server-side web search, in micro-cents (1e-6 cent); 200000 is $2.00 per 1,000 searches. Present only on models with `web_search: true`. Charged once per search that returns results, on top of the token cost; a failed search is free. The search results the model reads are ordinary prompt tokens at the input rate. Searches inside a subscriber's monthly allowance are covered by the plan, and searches past it (when the organization opted in on `/search/settings`) bill at the separate overflow price shown there, not at this rate.")
     period: Optional[StrictStr] = Field(default=None, description="Present only on a model priced by time of day. Which side of the peak schedule the instant this response was rendered falls on; the flat rate fields above are the rates in effect at that instant. A request is billed at the rate in effect when it ARRIVES (UTC), so a caller planning a call for later should price it from `peak` / `off_peak` and `peak_windows_utc`.")
     peak_windows_utc: Optional[List[PeakWindow]] = Field(default=None, description="The UTC ranges during which the `peak` rates apply, start inclusive and end exclusive (\"24:00\" is a valid end; a range whose end sorts before its start wraps midnight). A range with `days` applies only on those ISO weekdays; without `days` it applies every day. Present only on a model priced by time of day.")
     peak: Optional[ModelRate] = None
     off_peak: Optional[ModelRate] = None
     batch: Optional[ModelBatchPricing] = None
-    __properties: ClassVar[List[str]] = ["currency", "input_per_1m_tokens_cents", "output_per_1m_tokens_cents", "cached_input_per_1m_tokens_microcents", "cached_input_per_1m_tokens_cents", "per_image_cents", "per_image_microcents", "per_mpxl_microcents", "per_video_microcents", "per_video_second_cents", "per_video_second_microcents", "per_search_microcents", "period", "peak_windows_utc", "peak", "off_peak", "batch"]
+    __properties: ClassVar[List[str]] = ["currency", "input_per_1m_tokens_cents", "output_per_1m_tokens_cents", "cached_input_per_1m_tokens_microcents", "cached_input_per_1m_tokens_cents", "per_image_cents", "per_image_microcents", "per_mpxl_microcents", "per_video_microcents", "per_video_second_cents", "per_video_second_microcents", "per_input_image_microcents", "free_input_images", "video_resolutions", "image_sizes", "per_search_microcents", "period", "peak_windows_utc", "peak", "off_peak", "batch"]
 
     @field_validator('period')
     def period_validate_enum(cls, value):
@@ -99,6 +105,20 @@ class ModelPricing(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in video_resolutions (list)
+        _items = []
+        if self.video_resolutions:
+            for _item_video_resolutions in self.video_resolutions:
+                if _item_video_resolutions:
+                    _items.append(_item_video_resolutions.to_dict())
+            _dict['video_resolutions'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in image_sizes (list)
+        _items = []
+        if self.image_sizes:
+            for _item_image_sizes in self.image_sizes:
+                if _item_image_sizes:
+                    _items.append(_item_image_sizes.to_dict())
+            _dict['image_sizes'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in peak_windows_utc (list)
         _items = []
         if self.peak_windows_utc:
@@ -138,6 +158,10 @@ class ModelPricing(BaseModel):
             "per_video_microcents": obj.get("per_video_microcents"),
             "per_video_second_cents": obj.get("per_video_second_cents"),
             "per_video_second_microcents": obj.get("per_video_second_microcents"),
+            "per_input_image_microcents": obj.get("per_input_image_microcents"),
+            "free_input_images": obj.get("free_input_images"),
+            "video_resolutions": [ModelPricingVideoResolutionsInner.from_dict(_item) for _item in obj["video_resolutions"]] if obj.get("video_resolutions") is not None else None,
+            "image_sizes": [ModelPricingImageSizesInner.from_dict(_item) for _item in obj["image_sizes"]] if obj.get("image_sizes") is not None else None,
             "per_search_microcents": obj.get("per_search_microcents"),
             "period": obj.get("period"),
             "peak_windows_utc": [PeakWindow.from_dict(_item) for _item in obj["peak_windows_utc"]] if obj.get("peak_windows_utc") is not None else None,

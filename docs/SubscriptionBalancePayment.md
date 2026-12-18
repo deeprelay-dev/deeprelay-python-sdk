@@ -10,7 +10,8 @@ Name | Type | Description | Notes
 **spendable_cents** | **int** | Deposited cash that can pay for a plan now. | 
 **free_credit_cents** | **int** | Unspent free credit. Pays for usage, never for a plan. | 
 **pending_deposit_cents** | **int** | Card or UPI deposits still inside their 24-hour wait. | 
-**pending_until** | **datetime** | When the oldest pending deposit can pay for a plan. | [optional] 
+**pending_until** | **datetime** | When the oldest pending deposit can pay for a plan. With several pending deposits the rest unlock later; see &#x60;pending_schedule&#x60;. | [optional] 
+**pending_schedule** | [**List[PendingDeposit]**](PendingDeposit.md) | Recent card/UPI deposits that can pay for a plan only 24 hours after they land, oldest first. A new deposit pays for usage right away. Absent when nothing is pending. | [optional] 
 
 ## Example
 

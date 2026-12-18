@@ -60,6 +60,8 @@ from deeprelay_sdk.models.embeddings_request_input import EmbeddingsRequestInput
 from deeprelay_sdk.models.embeddings_response import EmbeddingsResponse
 from deeprelay_sdk.models.embeddings_usage import EmbeddingsUsage
 from deeprelay_sdk.models.get_health200_response import GetHealth200Response
+from deeprelay_sdk.models.image_input_reference import ImageInputReference
+from deeprelay_sdk.models.images_edits_request import ImagesEditsRequest
 from deeprelay_sdk.models.images_generations_request import ImagesGenerationsRequest
 from deeprelay_sdk.models.images_response import ImagesResponse
 from deeprelay_sdk.models.images_response_data_inner import ImagesResponseDataInner
@@ -73,11 +75,14 @@ from deeprelay_sdk.models.model_list import ModelList
 from deeprelay_sdk.models.model_metrics import ModelMetrics
 from deeprelay_sdk.models.model_parameters_inner import ModelParametersInner
 from deeprelay_sdk.models.model_pricing import ModelPricing
+from deeprelay_sdk.models.model_pricing_image_sizes_inner import ModelPricingImageSizesInner
+from deeprelay_sdk.models.model_pricing_video_resolutions_inner import ModelPricingVideoResolutionsInner
 from deeprelay_sdk.models.model_rate import ModelRate
 from deeprelay_sdk.models.open_ai_error_envelope import OpenAIErrorEnvelope
 from deeprelay_sdk.models.open_ai_error_envelope_error import OpenAIErrorEnvelopeError
 from deeprelay_sdk.models.pay_from_balance_request import PayFromBalanceRequest
 from deeprelay_sdk.models.peak_window import PeakWindow
+from deeprelay_sdk.models.pending_deposit import PendingDeposit
 from deeprelay_sdk.models.problem import Problem
 from deeprelay_sdk.models.referee_status import RefereeStatus
 from deeprelay_sdk.models.referral import Referral
@@ -101,6 +106,7 @@ from deeprelay_sdk.models.subscription_portal_request import SubscriptionPortalR
 from deeprelay_sdk.models.subscription_portal_session import SubscriptionPortalSession
 from deeprelay_sdk.models.subscription_price import SubscriptionPrice
 from deeprelay_sdk.models.subscription_quota import SubscriptionQuota
+from deeprelay_sdk.models.subscription_refusal import SubscriptionRefusal
 from deeprelay_sdk.models.subscription_tier import SubscriptionTier
 from deeprelay_sdk.models.subscription_upgrade_request import SubscriptionUpgradeRequest
 from deeprelay_sdk.models.subscription_usage import SubscriptionUsage

@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **progress** | **int** | Generation progress 0-100. | 
 **size** | **str** |  | [optional] 
 **seconds** | **int** |  | [optional] 
+**resolution** | **str** | The output resolution the job renders at and is billed for. Present on models priced per resolution. | [optional] 
 **created_at** | **int** | Unix timestamp (seconds) when the job was created. | 
 **completed_at** | **int** | Unix timestamp (seconds) when the job completed. | [optional] 
 **expires_at** | **int** | Unix timestamp (seconds) when the artifact expires (24h after completion). | [optional] 

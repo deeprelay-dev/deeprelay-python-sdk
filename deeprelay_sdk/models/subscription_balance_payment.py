@@ -21,6 +21,7 @@ import json
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional
+from deeprelay_sdk.models.pending_deposit import PendingDeposit
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -33,8 +34,9 @@ class SubscriptionBalancePayment(BaseModel):
     spendable_cents: StrictInt = Field(description="Deposited cash that can pay for a plan now.")
     free_credit_cents: StrictInt = Field(description="Unspent free credit. Pays for usage, never for a plan.")
     pending_deposit_cents: StrictInt = Field(description="Card or UPI deposits still inside their 24-hour wait.")
-    pending_until: Optional[datetime] = Field(default=None, description="When the oldest pending deposit can pay for a plan.")
-    __properties: ClassVar[List[str]] = ["balance_cents", "spendable_cents", "free_credit_cents", "pending_deposit_cents", "pending_until"]
+    pending_until: Optional[datetime] = Field(default=None, description="When the oldest pending deposit can pay for a plan. With several pending deposits the rest unlock later; see `pending_schedule`.")
+    pending_schedule: Optional[List[PendingDeposit]] = Field(default=None, description="Recent card/UPI deposits that can pay for a plan only 24 hours after they land, oldest first. A new deposit pays for usage right away. Absent when nothing is pending.")
+    __properties: ClassVar[List[str]] = ["balance_cents", "spendable_cents", "free_credit_cents", "pending_deposit_cents", "pending_until", "pending_schedule"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -75,6 +77,13 @@ class SubscriptionBalancePayment(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in pending_schedule (list)
+        _items = []
+        if self.pending_schedule:
+            for _item_pending_schedule in self.pending_schedule:
+                if _item_pending_schedule:
+                    _items.append(_item_pending_schedule.to_dict())
+            _dict['pending_schedule'] = _items
         return _dict
 
     @classmethod
@@ -91,7 +100,8 @@ class SubscriptionBalancePayment(BaseModel):
             "spendable_cents": obj.get("spendable_cents"),
             "free_credit_cents": obj.get("free_credit_cents"),
             "pending_deposit_cents": obj.get("pending_deposit_cents"),
-            "pending_until": obj.get("pending_until")
+            "pending_until": obj.get("pending_until"),
+            "pending_schedule": [PendingDeposit.from_dict(_item) for _item in obj["pending_schedule"]] if obj.get("pending_schedule") is not None else None
         })
         return _obj
 

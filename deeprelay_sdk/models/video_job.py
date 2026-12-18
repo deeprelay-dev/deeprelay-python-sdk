@@ -35,13 +35,14 @@ class VideoJob(BaseModel):
     progress: StrictInt = Field(description="Generation progress 0-100.")
     size: Optional[StrictStr] = None
     seconds: Optional[StrictInt] = None
+    resolution: Optional[StrictStr] = Field(default=None, description="The output resolution the job renders at and is billed for. Present on models priced per resolution.")
     created_at: StrictInt = Field(description="Unix timestamp (seconds) when the job was created.")
     completed_at: Optional[StrictInt] = Field(default=None, description="Unix timestamp (seconds) when the job completed.")
     expires_at: Optional[StrictInt] = Field(default=None, description="Unix timestamp (seconds) when the artifact expires (24h after completion).")
     error: Optional[StrictStr] = Field(default=None, description="Canonical failure code when status is failed.")
     error_message: Optional[StrictStr] = Field(default=None, description="Human-readable reason behind `error`, when the upstream supplied one. `error` classifies the failure, `error_message` explains it (for example a requested duration outside the model's supported range). Sanitized before storage; only ever present alongside `error`.")
     cost_cents: Optional[StrictInt] = Field(default=None, description="Final billed cost in cents; present once the job completes (failed/cancelled jobs are never billed).")
-    __properties: ClassVar[List[str]] = ["id", "object", "model", "status", "progress", "size", "seconds", "created_at", "completed_at", "expires_at", "error", "error_message", "cost_cents"]
+    __properties: ClassVar[List[str]] = ["id", "object", "model", "status", "progress", "size", "seconds", "resolution", "created_at", "completed_at", "expires_at", "error", "error_message", "cost_cents"]
 
     @field_validator('object')
     def object_validate_enum(cls, value):
@@ -115,6 +116,7 @@ class VideoJob(BaseModel):
             "progress": obj.get("progress"),
             "size": obj.get("size"),
             "seconds": obj.get("seconds"),
+            "resolution": obj.get("resolution"),
             "created_at": obj.get("created_at"),
             "completed_at": obj.get("completed_at"),
             "expires_at": obj.get("expires_at"),

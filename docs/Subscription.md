@@ -19,6 +19,7 @@ Name | Type | Description | Notes
 **balance_payment** | [**SubscriptionBalancePayment**](SubscriptionBalancePayment.md) |  | [optional] 
 **first_month_percent_off** | **int** | A time-boxed discount on the first month of a NEW plan, in percent (for example 50). Present only while the offer is live and the organization would start a new plan (never subscribed, or not entitled and not owing a failed renewal); omitted otherwise. Upgrades and renewals are billed at the full price, and a UPI plan does not get it. | [optional] 
 **under_review** | **bool** | true while the plan is paused for review; pay-as-you-go keeps working; allowance is credited for the time under review. Plan-covered requests are billed as pay-as-you-go meanwhile, and one the wallet cannot pay fails with 403 &#x60;plan_under_review&#x60;. Always false for an organization that is not entitled. | [optional] 
+**last_refusal** | [**SubscriptionRefusal**](SubscriptionRefusal.md) |  | [optional] 
 
 ## Example
 
