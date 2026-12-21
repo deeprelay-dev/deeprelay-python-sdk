@@ -127,6 +127,8 @@ One plan per person (https://deeprelay.ai/terms#plans): a checkout that starts a
 
 `method` picks how the plan is paid: `card` (dollars, card or Link; the default) or `upi` (rupees, UPI AutoPay, India). On an organization that already subscribes, an explicit `method` in the other currency is a switch, not a second subscription: the link saves the new card or UPI AutoPay mandate (nothing is charged), and once that completes the same plan is moved to the new currency, first charged on the current renewal date (that month is already paid). The answer then carries `switch_to` and `first_charge_at`. A switch is refused (409) within two days of renewal, while the plan is set to cancel, while an upgrade waits on its UPI payment, and in the currency the plan already uses. While new payments are paused on the organization (three declined card payments within an hour, or several different cards declined), a new checkout (a switch included) is refused with 429 `checkout_paused`, a Retry-After and the detail "Too many failed payment attempts. Please try again later or contact support."; renewing a plan billed through the previous payment account is never refused.
 
+Card check before a first plan (not enabled yet): when the deployment turns on its card check, a new card plan's `checkout_url` may be a card-confirmation page (nothing is charged there) instead of the plan's payment page. The plan is then started and charged by the server once that page completes, so poll `/billing/subscription` as usual. A card refused at that step is not charged and appears as `last_refusal` with nothing charged. UPI checkouts and currency switches are unaffected. The request and response shapes do not change.
+
 
 ### Example
 

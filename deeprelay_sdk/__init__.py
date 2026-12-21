@@ -15,7 +15,7 @@
 """  # noqa: E501
 
 
-__version__ = "0.4.24"
+__version__ = "0.4.25"
 
 # Define package exports
 __all__ = [
