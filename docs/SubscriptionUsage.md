@@ -10,9 +10,9 @@ Name | Type | Description | Notes
 **period_end** | **datetime** | End of that window. | 
 **weighted_input_tokens** | **int** | Weighted input tokens spent this period, against &#x60;quota.input_tokens_monthly&#x60;. | 
 **weighted_output_tokens** | **int** | Weighted output tokens spent this period, against &#x60;quota.output_tokens_monthly&#x60;. | 
-**weekly_weighted_input_tokens** | **int** | Weighted input tokens this week (from &#x60;week_start&#x60; to now), against &#x60;quota.weekly_input_tokens&#x60;. A weekly figure, not a period one: it can be non-zero moments after a period rolls over, and it returns to 0 at &#x60;week_resets_at&#x60;. | 
+**weekly_weighted_input_tokens** | **int** | Weighted input tokens this week (from &#x60;week_start&#x60; to now), against &#x60;quota.weekly_input_tokens&#x60;. A weekly figure, not a period one: it returns to 0 at &#x60;week_resets_at&#x60;, and also when a new paid billing period starts (usage from before the current period does not count toward the week). | 
 **weekly_weighted_output_tokens** | **int** | Weighted output tokens this week, against &#x60;quota.weekly_output_tokens&#x60;. Same week as &#x60;weekly_weighted_input_tokens&#x60;. | 
-**week_start** | **datetime** | Start of the week the weekly figures cover, RFC 3339 in UTC. Usually the previous weekly reset; later than that when a one-off reset happened this week. | 
+**week_start** | **datetime** | Start of the week the weekly figures cover, RFC 3339 in UTC. Usually the previous weekly reset; later than that when a new billing period started or a one-off reset happened this week. | 
 **week_resets_at** | **datetime** | When both weekly caps reset, RFC 3339 in UTC. The week is fixed per subscription: it resets once a week, on the weekday and at the time of day the subscription started, so this is always the same weekday and time. The same instant as the x-deeprelay-quota-weekly-reset response header. | 
 **cost_micro_cents** | **int** | List-price metered cost of this period&#39;s plan traffic in micro-cents (1e-6 cent), against &#x60;quota.max_usage_micro_cents&#x60;. | 
 **searches** | **int** | Plan-covered web searches run this period, against &#x60;quota.searches_monthly&#x60;. Overflow searches billed to the wallet are not counted here. | [optional] 
